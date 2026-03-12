@@ -7,7 +7,7 @@ GOBIN := $(shell go env GOPATH)/bin
 endif
 GOLANGCI_LINT_BIN ?= $(GOBIN)/golangci-lint
 
-.PHONY: fmt vet lint lint-install ensure-golangci-lint test tidy check coverage all
+.PHONY: fmt vet lint lint-install ensure-golangci-lint test tidy check check-ci coverage all
 
 fmt:
 	gofmt -w .
@@ -39,7 +39,9 @@ test:
 tidy:
 	go mod tidy
 
-check: fmt vet lint test
+check: fmt vet test
+
+check-ci: fmt vet lint test
 
 coverage:
 	go test -coverprofile=cover.out ./...

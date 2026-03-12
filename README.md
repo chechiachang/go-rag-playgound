@@ -2,25 +2,51 @@
 
 Go playground for retrieval-augmented generation (RAG) experiments.
 
-## Getting Started
+## Quick Start
 
-This project uses Go modules. Initialize your module path and download dependencies:
+Install dependencies and run tests:
 
 ```sh
-go mod init github.com/chechiachang/go-rag-playgound
 go mod tidy
+go test ./...
 ```
+
+## Run Demo
+
+Run the minimal RAG CLI:
+
+```sh
+go run ./cmd/rag-demo \
+  -input "RAG uses retrieval to ground generation and improve factuality." \
+  -question "How does RAG help?"
+```
+
+Expected output shape:
+
+```text
+Total chunks: <n>
+Retrieved:
+  [<id>] <chunk text>
+Answer:
+Question: <question>
+- [chunk <id>] <chunk text>
+```
+
+## Make Targets
 
 A Makefile is provided with common commands:
 
 ```sh
-make check    # format, vet, lint, and test
+make check    # format, vet, and test
+make check-ci # format, vet, lint, and test
 make coverage # run tests and generate coverage report
 ```
 
-## Usage
+## Project Layout
 
-Add commands or examples as the project grows.
+- `cmd/rag-demo`: runnable CLI demo.
+- `internal/rag`: chunking, retrieval, and answer stub logic.
+- `internal/rag/*_test.go`: unit tests for behavior.
 
 ## License
 
