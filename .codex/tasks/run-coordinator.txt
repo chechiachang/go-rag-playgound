@@ -1,0 +1,9 @@
+# Run this in Codex CLI (copy/paste)
+
+spawn_agent(
+  agent_type="default",
+  fork_context=true,
+  message="$(cat .codex/agents/coordinator-4worker.md)"
+)
+
+# Then wait on the returned coordinator id.

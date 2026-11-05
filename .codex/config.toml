@@ -1,0 +1,17 @@
+# Project-scoped Codex configuration.
+# Loaded when running Codex from this repository root.
+
+[agents]
+# Maximum concurrent background agents.
+max_threads = 4
+# Maximum nested delegation depth.
+max_depth = 2
+
+[agents.default]
+description = "Coordinator agent for integration and final validation."
+
+[agents.worker]
+description = "Implementation worker for bounded code/doc/test tasks."
+
+[agents.explorer]
+description = "Read-only codebase explorer for fast targeted analysis."

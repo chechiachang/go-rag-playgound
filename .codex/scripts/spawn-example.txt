@@ -1,0 +1,8 @@
+# Example Spawn Prompts (copy into Codex CLI)
+
+spawn_agent(agent_type="worker", fork_context=true, message="$(cat .codex/agents/worker-1-rag-impl.md)")
+spawn_agent(agent_type="worker", fork_context=true, message="$(cat .codex/agents/worker-2-tests.md)")
+spawn_agent(agent_type="worker", fork_context=true, message="$(cat .codex/agents/worker-3-docs.md)")
+spawn_agent(agent_type="worker", fork_context=true, message="$(cat .codex/agents/worker-4-makefile.md)")
+
+# Then wait for completion and collect IDs.
